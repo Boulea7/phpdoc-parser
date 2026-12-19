@@ -1985,6 +1985,18 @@ class TypeParserTest extends TestCase
 				new ConstTypeNode(new ConstExprFloatNode('1.e2')),
 			],
 			[
+				'-.5e+2',
+				new ConstTypeNode(new ConstExprFloatNode('-.5e+2')),
+			],
+			[
+				'-_1.5',
+				new ParserException('-_1.5', Lexer::TOKEN_OTHER, 0, Lexer::TOKEN_IDENTIFIER, null, null),
+			],
+			[
+				'+_1.5e+2',
+				new ParserException('+_1.5e+2', Lexer::TOKEN_OTHER, 0, Lexer::TOKEN_IDENTIFIER, null, null),
+			],
+			[
 				'1._5',
 				new ConstTypeNode(new ConstExprFloatNode('1.')),
 				Lexer::TOKEN_IDENTIFIER,
